@@ -40,7 +40,11 @@ The entire infrastructure is dockerized. You do not need to install Python or Re
    ```bash
    docker compose up -d --build
    ```
-4. **Access the Services:**
+4. **Get a token for local testing.** The API has no endpoint that issues tokens. Sign one yourself with the same secret:
+   ```bash
+   docker compose exec api python -c "import jwt, os; print(jwt.encode({'sub': 'local-test'}, os.environ['JWT_SECRET'], algorithm='HS256'))"
+   ```
+5. **Access the Services:**
    * **API Docs (Swagger):** `http://localhost:8000/docs`
    * **Queue Monitor (Flower):** `http://localhost:5555`
    * **Database UI (Adminer):** `http://localhost:8080`

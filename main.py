@@ -12,7 +12,9 @@ from database import create_db_and_tables, DocumentRecord, SessionDep
 
 from tasks import mask_pii_document
 
-JWT_SECRET = os.getenv("JWT_SECRET", "super-secret-fde-signature-key")
+JWT_SECRET = os.getenv("JWT_SECRET")
+if not JWT_SECRET:
+    raise RuntimeError("JWT_SECRET is not set. Refusing to start without a signing secret.")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -88,10 +90,3 @@ async def get_document(
         return {"error": "Document not found"}
 
     return document
-
-@app.get("/api/v1/dev/generate-token")
-def generate_dev_token():
-    """Dev endpoint to generate a valid JWT"""
-    payload = {"sub": "fde_admin"}
-    token = jwt.encode(payload, JWT_SECRET, algorithm="HS256")
-    return {"access_token": token}
