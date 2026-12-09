@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/main.py)",
+      "Edit(/tasks.py)",
+      "Edit(/src/**)"
+    ]
+  }
+}
